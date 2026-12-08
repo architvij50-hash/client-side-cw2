@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation | C2R</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">C2R<span style="color:#2E8060;">.</span></a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="booking-history.html">My Bookings</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="section-padding">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <span class="fw-bold" style="color:#2E8060;">STEP 3 OF 3</span>
+            <h1 class="mt-2">Review Your Booking</h1>
+            <p>Please check your journey details before confirming.</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <!-- BOOKING DETAILS -->
+
+                <div class="custom-card mb-4">
+
+                    <h3 class="mb-4">
+                        <i class="bi bi-ticket-perforated" style="color:#2E8060;"></i>
+                        Journey Summary
+                    </h3>
+
+                    <div class="row g-4">
+
+                        <div class="col-md-6">
+                            <small class="text-muted">STARTING LOCATION</small>
+                            <h5 id="confirmFrom">-</h5>
+                        </div>
+
+                        <div class="col-md-6">
+                            <small class="text-muted">DESTINATION</small>
+                            <h5 id="confirmTo">-</h5>
+                        </div>
+
+                        <div class="col-md-6">
+                            <small class="text-muted">TRAVEL DATE</small>
+                            <h5 id="confirmDate">-</h5>
+                        </div>
+
+                        <div class="col-md-6">
+                            <small class="text-muted">DEPARTURE TIME</small>
+                            <h5 id="confirmTime">-</h5>
+                        </div>
+
+                        <div class="col-md-6">
+                            <small class="text-muted">ARRIVAL TIME</small>
+                            <h5 id="confirmArrival">-</h5>
+                        </div>
+
+                        <div class="col-md-6">
+                            <small class="text-muted">JOURNEY DURATION</small>
+                            <h5 id="confirmDuration">-</h5>
+                        </div>
+
+                        <div class="col-md-6">
+                            <small class="text-muted">PASSENGERS</small>
+                            <h5 id="confirmPassengers">-</h5>
+                        </div>
+
+                        <div class="col-md-6">
+                            <small class="text-muted">PRICE PER PASSENGER</small>
+                            <h5 id="confirmPrice">-</h5>
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5>Total Fare</h5>
+                        <h3 id="confirmTotal" style="color:#2E8060;">£0.00</h3>
+                    </div>
+
+                </div>
+
+                <!-- PASSENGER DETAILS -->
+
+                <div class="custom-card mb-4" id="passengerSection">
+
+                    <h3 class="mb-4">Passenger Information</h3>
+
+                    <form id="confirmationForm">
+
+                        <div class="mb-3">
+                            <label for="passengerName" class="form-label">
+                                Full Name
+                            </label>
+                            <input type="text" class="form-control"
+                                id="passengerName" required
+                                placeholder="Enter your full name">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="passengerEmail" class="form-label">
+                                Email Address
+                            </label>
+                            <input type="email" class="form-control"
+                                id="passengerEmail" required
+                                placeholder="Enter your email">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="passengerPhone" class="form-label">
+                                Phone Number
+                            </label>
+                            <input type="tel" class="form-control"
+                                id="passengerPhone" required
+                                placeholder="Enter your phone number">
+                        </div>
+
+                        <div class="form-check mb-4">
+                            <input type="checkbox" class="form-check-input"
+                                id="terms" required>
+                            <label class="form-check-label" for="terms">
+                                I confirm that the information provided is correct.
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary-custom w-100">
+                            Confirm Booking
+                            <i class="bi bi-check-circle"></i>
+                        </button>
+
+                        <p id="confirmationError" class="text-danger text-center mt-3"></p>
+
+                    </form>
+
+                </div>
+
+                <!-- SUCCESS SECTION -->
+
+                <div class="custom-card text-center" id="successSection" hidden>
+
+                    <div class="card-icon mx-auto">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+
+                    <h2 style="color:#2E8060;">Booking Confirmed!</h2>
+
+                    <p>Your C2R journey has been successfully booked.</p>
+
+                    <h5 class="mt-3">Booking Reference</h5>
+                    <h3 id="bookingReference" style="color:#2E8060;"></h3>
+
+                    <hr>
+
+                    <p>Your receipt is ready. Download it for your records.</p>
+
+                    <button id="downloadReceipt"
+                        class="btn btn-primary-custom w-100 mb-3">
+                        <i class="bi bi-download"></i> Download Receipt
+                    </button>
+
+                    <button id="printReceipt"
+                        class="btn btn-outline-custom w-100 mb-3">
+                        <i class="bi bi-printer"></i> Print Receipt
+                    </button>
+
+                    <a href="dashboard.html" class="btn btn-outline-custom w-100">
+                        Go to Dashboard
+                    </a>
+
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="journey-times.html" id="backLink"
+                        style="color:#2E8060;">
+                        <i class="bi bi-arrow-left"></i> Back to Available Journeys
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container text-center">
+        <h4>C2R.</h4>
+        <p>Connecting Communities, One Journey at a Time.</p>
+        <div class="footer-bottom">
+            <p class="mb-0">&copy; 2026 C2R. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+
+    // GET JOURNEY DETAILS
+
+    const params = new URLSearchParams(window.location.search);
+
+    const journey = {
+        from: params.get("from") || "",
+        to: params.get("to") || "",
+        date: params.get("date") || "",
+        time: params.get("time") || "",
+        arrival: params.get("arrival") || "",
+        duration: params.get("duration") || "",
+        passengers: Number(params.get("passengers")),
+        fare: Number(params.get("fare"))
+    };
+
+    if (
+        !journey.from ||
+        !journey.to ||
+        !journey.date ||
+        !journey.time ||
+        !journey.arrival ||
+        !journey.duration ||
+        !Number.isInteger(journey.passengers) ||
+        journey.passengers < 1 ||
+        journey.passengers > 5 ||
+        !Number.isFinite(journey.fare) ||
+        journey.fare <= 0
+    ) {
+        alert("Invalid booking details. Please search again.");
+        window.location.href = "booking.html";
+    }
+
+    const total = journey.fare * journey.passengers;
+
+    // DISPLAY JOURNEY DETAILS
+
+    document.getElementById("confirmFrom").textContent = journey.from;
+    document.getElementById("confirmTo").textContent = journey.to;
+    document.getElementById("confirmDate").textContent = journey.date;
+    document.getElementById("confirmTime").textContent = journey.time;
+    document.getElementById("confirmArrival").textContent = journey.arrival;
+    document.getElementById("confirmDuration").textContent = journey.duration;
+    document.getElementById("confirmPassengers").textContent = journey.passengers;
+    document.getElementById("confirmPrice").textContent = "£" + journey.fare.toFixed(2);
+    document.getElementById("confirmTotal").textContent = "£" + total.toFixed(2);
+
+    // STORE CONFIRMED BOOKING
+
+    let confirmedBooking = null;
+
+    document.getElementById("confirmationForm").addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("passengerName").value.trim();
+        const email = document.getElementById("passengerEmail").value.trim();
+        const phone = document.getElementById("passengerPhone").value.trim();
+
+        if (!name || !email || !phone) {
+            document.getElementById("confirmationError").textContent =
+                "Please complete all passenger details.";
+            return;
+        }
+
+        const booking = {
+            id: "C2R-" + Date.now(),
+            name: name,
+            email: email,
+            phone: phone,
+            from: journey.from,
+            to: journey.to,
+            date: journey.date,
+            time: journey.time,
+            arrival: journey.arrival,
+            duration: journey.duration,
+            passengers: journey.passengers,
+            pricePerPassenger: journey.fare,
+            totalFare: total,
+            status: "Confirmed",
+            bookedAt: new Date().toLocaleString("en-GB")
+        };
+
+        const bookings = JSON.parse(localStorage.getItem("c2rBookings")) || [];
+
+        bookings.push(booking);
+
+        localStorage.setItem("c2rBookings", JSON.stringify(bookings));
+
+        confirmedBooking = booking;
+
+        // SHOW SUCCESS PAGE
+
+        document.getElementById("passengerSection").hidden = true;
+        document.getElementById("successSection").hidden = false;
+        document.getElementById("backLink").hidden = true;
+
+        document.getElementById("bookingReference").textContent = booking.id;
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+    });
+
+    // CREATE AND DOWNLOAD RECEIPT
+
+    function downloadReceipt() {
+
+        if (!confirmedBooking) return;
+
+        const booking = confirmedBooking;
+
+        const receipt = `
+========================================
+              C2R RECEIPT
+========================================
+
+Connecting Communities, One Journey at a Time.
+
+BOOKING INFORMATION
+
+Booking Reference: ${booking.id}
+Booking Status: ${booking.status}
+Booking Date: ${booking.bookedAt}
+
+PASSENGER INFORMATION
+
+Name: ${booking.name}
+Email: ${booking.email}
+Phone: ${booking.phone}
+Number of Passengers: ${booking.passengers}
+
+JOURNEY INFORMATION
+
+Starting Location: ${booking.from}
+Destination: ${booking.to}
+Travel Date: ${booking.date}
+Departure Time: ${booking.time}
+Arrival Time: ${booking.arrival}
+Journey Duration: ${booking.duration}
+
+PAYMENT SUMMARY
+
+Price Per Passenger: £${booking.pricePerPassenger.toFixed(2)}
+Number of Passengers: ${booking.passengers}
+
+TOTAL FARE: £${booking.totalFare.toFixed(2)}
+
+========================================
+Thank you for choosing C2R!
+
+Connecting Communities, One Journey at a Time.
+========================================
+
+NOTE: This is a demonstration booking receipt.
+No actual transport ticket or payment has been issued.
+`;
+
+        const blob = new Blob([receipt], {
+            type: "text/plain;charset=utf-8"
+        });
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = booking.id + "-receipt.txt";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("downloadReceipt").addEventListener("click", downloadReceipt);
+
+    document.getElementById("printReceipt").addEventListener("click", function() {
+        if (!confirmedBooking) return;
+
+        downloadReceipt();
+        window.print();
+    });
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
