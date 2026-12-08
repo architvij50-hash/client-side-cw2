@@ -1,119 +1,678 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Rewards | C2R</title>
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
+
+<!-- NAVBAR -->
 <nav class="navbar navbar-expand-lg sticky-top">
+
     <div class="container">
-        <a class="navbar-brand" href="index.html">C2R<span style="color:#2E8060;">.</span></a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+
+        <a class="navbar-brand" href="index.html">
+            C2R<span style="color:#2E8060;">.</span>
+        </a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarMenu">
+
             <span class="navbar-toggler-icon"></span>
+
         </button>
+
         <div class="collapse navbar-collapse" id="navbarMenu">
+
             <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
-                <li class="nav-item"><a class="nav-link" href="booking-history.html">My Bookings</a></li>
-                <li class="nav-item"><a class="nav-link active" href="rewards.html">Rewards</a></li>
-                <li class="nav-item"><a class="nav-link" href="profile.html">My Profile</a></li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="dashboard.html">Dashboard</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="booking-history.html">My Bookings</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="rewards.html">Rewards</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="profile.html">My Profile</a>
+                </li>
+
             </ul>
+
         </div>
+
     </div>
+
 </nav>
 
+
+
+<!-- REWARDS HEADER -->
 <section class="section-padding">
+
     <div class="container">
+
         <div class="text-center mb-5">
+
+            <span class="badge rounded-pill mb-3"
+                style="background-color:#D8EADF;color:#174D3A;padding:10px 16px;">
+
+                <i class="bi bi-stars"></i>
+                C2R Loyalty Programme
+
+            </span>
+
             <h1>Welcome to C2R Rewards</h1>
-            <p>Travel, collect points and enjoy potential savings.</p>
+
+            <p class="text-muted">
+                Every journey brings you closer to exciting rewards.
+                Travel, collect points and enjoy potential savings.
+            </p>
+
         </div>
 
+
+
+        <!-- POINTS BALANCE -->
         <div class="rewards-card text-center mb-5">
+
             <i class="bi bi-stars" style="font-size:45px;"></i>
+
             <h2 class="mt-3">Your Reward Balance</h2>
+
             <h1 id="pointsBalance" style="font-size:55px;">0</h1>
-            <p>Points available</p>
+
+            <p class="mb-1">Points available</p>
+
+            <small>Make every journey count!</small>
+
         </div>
 
+
+
+        <!-- PROGRESS SECTION -->
+        <div class="custom-card mb-5">
+
+            <div class="d-flex justify-content-between flex-wrap gap-2">
+
+                <div>
+                    <h4>Next Reward</h4>
+                    <p class="text-muted mb-0" id="nextRewardText">
+                        Start collecting points to unlock your first reward.
+                    </p>
+                </div>
+
+                <div class="text-end">
+                    <h5 id="progressPoints">0 / 100 points</h5>
+                </div>
+
+            </div>
+
+            <div class="progress mt-3" style="height:14px;">
+
+                <div id="rewardProgress"
+                    class="progress-bar"
+                    role="progressbar"
+                    style="width:0%; background-color:#174D3A;"
+                    aria-valuenow="0"
+                    aria-valuemin="0"
+                    aria-valuemax="100">
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- AVAILABLE REWARDS -->
         <h2 class="section-title">Available Rewards</h2>
-        <p class="section-description">Example rewards for the C2R demonstration platform.</p>
+
+        <p class="section-description">
+            Use your collected points to unlock rewards.
+        </p>
+
 
         <div class="row g-4">
-            <div class="col-md-4">
-                <div class="custom-card h-100">
-                    <div class="card-icon"><i class="bi bi-ticket-perforated"></i></div>
-                    <h3>£2 Travel Discount</h3>
-                    <p>Redeem your points towards a future journey.</p>
-                    <p class="fw-bold">200 points</p>
-                    <button class="btn btn-primary-custom w-100" onclick="redeem(200, '£2 Travel Discount')">Redeem</button>
-                </div>
-            </div>
 
-            <div class="col-md-4">
-                <div class="custom-card h-100">
-                    <div class="card-icon"><i class="bi bi-gift"></i></div>
-                    <h3>£5 Travel Discount</h3>
-                    <p>Get a larger discount on an eligible journey.</p>
-                    <p class="fw-bold">450 points</p>
-                    <button class="btn btn-primary-custom w-100" onclick="redeem(450, '£5 Travel Discount')">Redeem</button>
-                </div>
-            </div>
 
+            <!-- REWARD 1 -->
             <div class="col-md-4">
+
                 <div class="custom-card h-100">
-                    <div class="card-icon"><i class="bi bi-award"></i></div>
+
+                    <div class="card-icon">
+                        <i class="bi bi-award"></i>
+                    </div>
+
                     <h3>Community Traveller</h3>
-                    <p>Unlock a special demonstration achievement.</p>
-                    <p class="fw-bold">100 points</p>
-                    <button class="btn btn-primary-custom w-100" onclick="redeem(100, 'Community Traveller')">Redeem</button>
+
+                    <p>
+                        Unlock a special achievement and celebrate
+                        your contribution to community travel.
+                    </p>
+
+                    <h5 class="fw-bold">100 Points</h5>
+
+                    <button class="btn btn-primary-custom w-100"
+                        onclick="redeem(100, 'Community Traveller')">
+
+                        Redeem Reward
+
+                    </button>
+
                 </div>
+
             </div>
+
+
+
+            <!-- REWARD 2 -->
+            <div class="col-md-4">
+
+                <div class="custom-card h-100">
+
+                    <div class="card-icon">
+                        <i class="bi bi-ticket-perforated"></i>
+                    </div>
+
+                    <h3>£2 Travel Discount</h3>
+
+                    <p>
+                        Redeem your collected points towards
+                        a future eligible journey.
+                    </p>
+
+                    <h5 class="fw-bold">200 Points</h5>
+
+                    <button class="btn btn-primary-custom w-100"
+                        onclick="redeem(200, '£2 Travel Discount')">
+
+                        Redeem Reward
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- REWARD 3 -->
+            <div class="col-md-4">
+
+                <div class="custom-card h-100">
+
+                    <div class="card-icon">
+                        <i class="bi bi-gift"></i>
+                    </div>
+
+                    <h3>£5 Travel Discount</h3>
+
+                    <p>
+                        Get a larger demonstration discount
+                        on an eligible journey.
+                    </p>
+
+                    <h5 class="fw-bold">450 Points</h5>
+
+                    <button class="btn btn-primary-custom w-100"
+                        onclick="redeem(450, '£5 Travel Discount')">
+
+                        Redeem Reward
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- REWARD 4 - NEW -->
+            <div class="col-md-4">
+
+                <div class="custom-card h-100">
+
+                    <div class="card-icon">
+                        <i class="bi bi-stars"></i>
+                    </div>
+
+                    <h3>£10 Travel Discount</h3>
+
+                    <p>
+                        Unlock a higher-value discount
+                        for your future travel.
+                    </p>
+
+                    <h5 class="fw-bold">900 Points</h5>
+
+                    <button class="btn btn-primary-custom w-100"
+                        onclick="redeem(900, '£10 Travel Discount')">
+
+                        Redeem Reward
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- REWARD 5 - NEW -->
+            <div class="col-md-4">
+
+                <div class="custom-card h-100">
+
+                    <div class="card-icon">
+                        <i class="bi bi-bus-front"></i>
+                    </div>
+
+                    <h3>Free Journey Reward</h3>
+
+                    <p>
+                        Unlock a demonstration free-journey reward
+                        for an eligible C2R route.
+                    </p>
+
+                    <h5 class="fw-bold">1500 Points</h5>
+
+                    <button class="btn btn-primary-custom w-100"
+                        onclick="redeem(1500, 'Free Journey Reward')">
+
+                        Redeem Reward
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
         </div>
 
-        <p id="rewardMessage" class="text-center mt-4 fw-semibold"></p>
-        <p class="text-muted small mt-4">Reward values and redemption are illustrative and do not represent real discounts.</p>
+
+
+        <!-- REWARD MESSAGE -->
+        <div id="rewardMessage"
+            class="text-center mt-4 fw-semibold"
+            aria-live="polite">
+        </div>
+
+
+
+        <!-- REDEMPTION HISTORY -->
+        <div class="mt-5">
+
+            <h2 class="section-title">Redemption History</h2>
+
+            <p class="section-description">
+                Keep track of the rewards you have redeemed.
+            </p>
+
+            <div class="custom-card">
+
+                <div id="redemptionHistory">
+
+                    <p class="text-muted text-center mb-0">
+                        You haven't redeemed any rewards yet.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- HOW TO EARN -->
+        <div class="mt-5">
+
+            <h2 class="section-title">How to Earn Points</h2>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+
+                    <div class="custom-card text-center h-100">
+
+                        <div class="card-icon mx-auto">
+                            <i class="bi bi-ticket-perforated"></i>
+                        </div>
+
+                        <h4>Book Journeys</h4>
+
+                        <p>
+                            Discover routes and explore the C2R
+                            booking experience.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <div class="custom-card text-center h-100">
+
+                        <div class="card-icon mx-auto">
+                            <i class="bi bi-people"></i>
+                        </div>
+
+                        <h4>Support Communities</h4>
+
+                        <p>
+                            Help strengthen connections between
+                            villages and local communities.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <div class="custom-card text-center h-100">
+
+                        <div class="card-icon mx-auto">
+                            <i class="bi bi-gift"></i>
+                        </div>
+
+                        <h4>Enjoy Rewards</h4>
+
+                        <p>
+                            Use your points to unlock available
+                            rewards and achievements.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <p class="text-muted small mt-5">
+            Note: Reward points, discounts and redemption are illustrative
+            features of the C2R demonstration platform. No real discounts,
+            payments or transport benefits are issued.
+        </p>
+
     </div>
+
 </section>
 
+
+
+<!-- FOOTER -->
 <footer class="footer">
+
     <div class="container text-center">
+
         <h4>C2R.</h4>
+
         <p>Connecting Communities, One Journey at a Time.</p>
-        <div class="footer-bottom"><p class="mb-0">&copy; 2026 C2R. All rights reserved.</p></div>
+
+        <div class="footer-bottom">
+
+            <p class="mb-0">
+                &copy; 2026 C2R. All rights reserved.
+            </p>
+
+        </div>
+
     </div>
+
 </footer>
 
+
+
+<!-- REWARDS JAVASCRIPT -->
 <script>
-    function updatePoints() {
-        document.getElementById("pointsBalance").textContent =
-            Number(localStorage.getItem("c2rPoints")) || 0;
+
+    // Reward options
+    const rewards = [
+        { cost: 100, name: "Community Traveller" },
+        { cost: 200, name: "£2 Travel Discount" },
+        { cost: 450, name: "£5 Travel Discount" },
+        { cost: 900, name: "£10 Travel Discount" },
+        { cost: 1500, name: "Free Journey Reward" }
+    ];
+
+
+    // Get current points
+    function getPoints() {
+
+        return Math.max(
+            0,
+            Number(localStorage.getItem("c2rPoints")) || 0
+        );
+
     }
 
+
+    // Update points and progress
+    function updatePoints() {
+
+        const points = getPoints();
+
+        document.getElementById("pointsBalance").textContent = points;
+
+        const nextReward = rewards.find(reward => points < reward.cost);
+
+        const progressBar = document.getElementById("rewardProgress");
+
+        if (nextReward) {
+
+            const previousReward = rewards[
+                rewards.indexOf(nextReward) - 1
+            ];
+
+            const startingPoints = previousReward
+                ? previousReward.cost
+                : 0;
+
+            const requiredPoints = nextReward.cost - startingPoints;
+
+            const earnedPoints = points - startingPoints;
+
+            const percentage = Math.min(
+                100,
+                Math.max(0, (earnedPoints / requiredPoints) * 100)
+            );
+
+            progressBar.style.width = percentage + "%";
+            progressBar.setAttribute("aria-valuenow", percentage);
+
+            document.getElementById("nextRewardText").textContent =
+                nextReward.name + " — " +
+                (nextReward.cost - points) + " more points needed.";
+
+            document.getElementById("progressPoints").textContent =
+                points + " / " + nextReward.cost + " points";
+
+        } else {
+
+            progressBar.style.width = "100%";
+            progressBar.setAttribute("aria-valuenow", 100);
+
+            document.getElementById("nextRewardText").textContent =
+                "Congratulations! You have unlocked every reward.";
+
+            document.getElementById("progressPoints").textContent =
+                "All rewards unlocked";
+
+        }
+
+    }
+
+
+    // Redeem reward
     function redeem(cost, rewardName) {
-        let points = Number(localStorage.getItem("c2rPoints")) || 0;
+
+        let points = getPoints();
+
         const message = document.getElementById("rewardMessage");
 
         if (points < cost) {
-            message.textContent = "You don't have enough points for this reward yet.";
+
+            message.textContent =
+                "You need " + (cost - points) +
+                " more points to redeem " + rewardName + ".";
+
+            message.style.color = "#b02a37";
+
             return;
+
         }
 
+
+        // Deduct points
         points -= cost;
+
         localStorage.setItem("c2rPoints", points);
-        message.textContent = rewardName + " redeemed successfully in this demonstration!";
+
+
+        // Save redemption history
+        let history = JSON.parse(
+            localStorage.getItem("c2rRedemptions") || "[]"
+        );
+
+        history.unshift({
+
+            name: rewardName,
+
+            cost: cost,
+
+            date: new Date().toLocaleString("en-GB")
+
+        });
+
+
+        localStorage.setItem(
+            "c2rRedemptions",
+            JSON.stringify(history)
+        );
+
+
+        message.textContent =
+            rewardName + " redeemed successfully!";
+
+        message.style.color = "#174D3A";
+
+
         updatePoints();
+
+        displayHistory();
+
     }
 
+
+
+    // Display redemption history
+    function displayHistory() {
+
+        const historyContainer =
+            document.getElementById("redemptionHistory");
+
+        const history = JSON.parse(
+            localStorage.getItem("c2rRedemptions") || "[]"
+        );
+
+        historyContainer.innerHTML = "";
+
+
+        if (history.length === 0) {
+
+            historyContainer.innerHTML = `
+                <p class="text-muted text-center mb-0">
+                    You haven't redeemed any rewards yet.
+                </p>
+            `;
+
+            return;
+
+        }
+
+
+        history.forEach(item => {
+
+            const row = document.createElement("div");
+
+            row.className =
+                "d-flex justify-content-between align-items-center border-bottom py-3 gap-3";
+
+            const details = document.createElement("div");
+
+            const title = document.createElement("h6");
+
+            title.className = "mb-1";
+
+            title.textContent = item.name;
+
+            const date = document.createElement("small");
+
+            date.className = "text-muted";
+
+            date.textContent = item.date;
+
+            details.appendChild(title);
+
+            details.appendChild(date);
+
+
+            const cost = document.createElement("span");
+
+            cost.className = "fw-bold text-success";
+
+            cost.textContent = "-" + item.cost + " points";
+
+
+            row.appendChild(details);
+
+            row.appendChild(cost);
+
+            historyContainer.appendChild(row);
+
+        });
+
+    }
+
+
+
+    // Initialise page
     updatePoints();
+
+    displayHistory();
+
+
 </script>
 
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>
